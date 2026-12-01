@@ -99,6 +99,11 @@ public class Scanner {
                 line++;
                 break;
 
+            // Strings
+            case '"':
+                string();
+                break;
+
             default:
                 // TODO: Coalesce contiguous unexpected characters into a single error for
                 // better user experience
@@ -109,6 +114,29 @@ public class Scanner {
                 Lox.error(line, "Unexpected character.");
                 break;
         }
+    }
+
+    private void string() {
+        // Proceed until we hit the closing quote or the end of input.
+        while (peek() != '"' && !isAtEnd()) {
+            if (peek() == '\n') {
+                line++;
+            }
+            advance();
+        }
+
+        // We hit the end of input without seeing the closing quote.
+        if (isAtEnd()) {
+            Lox.error(line, "Unterminated string.");
+            return;
+        }
+
+        // Advance past the closing quote.
+        advance();
+
+        // Trim off the opening and closing quotes.
+        final String value = source.substring(start + 1, current - 1);
+        addToken(TokenType.STRING, value);
     }
 
     private boolean isAtEnd() {

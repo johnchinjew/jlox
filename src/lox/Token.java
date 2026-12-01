@@ -3,6 +3,7 @@ package lox;
 public final class Token {
     final TokenType type;
     final String lexeme;
+    // TODO: Tie literal to type at compile time with a dedicated class per type.
     final Object literal;
     final int line;
 
