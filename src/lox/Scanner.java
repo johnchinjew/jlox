@@ -105,15 +105,38 @@ public class Scanner {
                 break;
 
             default:
-                // TODO: Coalesce contiguous unexpected characters into a single error for
-                // better user experience
+                if (isDigit(c)) {
+                    // Numbers
+                    number();
+                } else {
+                    // TODO: Coalesce contiguous unexpected characters into a single error for
+                    // better user experience
 
-                // We report the error but keep scanning so that as many syntax errors as
-                // possible can be reported in one go. However, since we reported at least
-                // one syntax error, we will not proceed to code execution.
-                Lox.error(line, "Unexpected character.");
+                    // We report the error but keep scanning so that as many syntax errors as
+                    // possible can be reported in one go. However, since we reported at least
+                    // one syntax error, we will not proceed to code execution.
+                    Lox.error(line, "Unexpected character.");
+                }
                 break;
         }
+    }
+
+    private void number() {
+        while (isDigit(peek())) {
+            advance();
+        }
+
+        if (peek() == '.' && isDigit(peekNext())) {
+            // Advance past the decimal.
+            advance();
+
+            while (isDigit(peek())) {
+                advance();
+            }
+        }
+
+        final Double value = Double.parseDouble(source.substring(start, current));
+        addToken(TokenType.NUMBER, value);
     }
 
     private void string() {
@@ -166,6 +189,17 @@ public class Scanner {
             return '\0';
         }
         return source.charAt(current);
+    }
+
+    private char peekNext() {
+        if (current + 1 >= source.length()) {
+            return '\0';
+        }
+        return source.charAt(current + 1);
+    }
+
+    private static boolean isDigit(final char c) {
+        return '0' <= c && c <= '9';
     }
 
     private void addToken(final TokenType type) {
