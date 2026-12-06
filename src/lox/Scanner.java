@@ -108,6 +108,9 @@ public class Scanner {
                 if (isDigit(c)) {
                     // Numbers
                     number();
+                } else if (isIdentifierStart(c)) {
+                    // Identifiers
+                    identifier();
                 } else {
                     // TODO: Coalesce contiguous unexpected characters into a single error for
                     // better user experience
@@ -119,6 +122,13 @@ public class Scanner {
                 }
                 break;
         }
+    }
+
+    private void identifier() {
+        while (isIdentifierContinuation(peek())) {
+            advance();
+        }
+        addToken(TokenType.IDENTIFIER);
     }
 
     private void number() {
@@ -196,6 +206,14 @@ public class Scanner {
             return '\0';
         }
         return source.charAt(current + 1);
+    }
+
+    private static boolean isIdentifierStart(final char c) {
+        return ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') || c == '_';
+    }
+
+    private static boolean isIdentifierContinuation(final char c) {
+        return isIdentifierStart(c) || isDigit(c);
     }
 
     private static boolean isDigit(final char c) {
