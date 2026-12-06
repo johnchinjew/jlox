@@ -128,7 +128,64 @@ public class Scanner {
         while (isIdentifierContinuation(peek())) {
             advance();
         }
-        addToken(TokenType.IDENTIFIER);
+
+        final String text = source.substring(start, current);
+        switch (text) {
+            // Reserved keywords
+            case "and":
+                addToken(TokenType.AND);
+                break;
+            case "class":
+                addToken(TokenType.CLASS);
+                break;
+            case "else":
+                addToken(TokenType.ELSE);
+                break;
+            case "false":
+                addToken(TokenType.FALSE);
+                break;
+            case "fun":
+                addToken(TokenType.FUN);
+                break;
+            case "for":
+                addToken(TokenType.FOR);
+                break;
+            case "if":
+                addToken(TokenType.IF);
+                break;
+            case "nil":
+                addToken(TokenType.NIL);
+                break;
+            case "or":
+                addToken(TokenType.OR);
+                break;
+            case "print":
+                addToken(TokenType.PRINT);
+                break;
+            case "return":
+                addToken(TokenType.RETURN);
+                break;
+            case "super":
+                addToken(TokenType.SUPER);
+                break;
+            case "this":
+                addToken(TokenType.THIS);
+                break;
+            case "true":
+                addToken(TokenType.TRUE);
+                break;
+            case "var":
+                addToken(TokenType.VAR);
+                break;
+            case "while":
+                addToken(TokenType.WHILE);
+                break;
+
+            // Identifiers
+            default:
+                addToken(TokenType.IDENTIFIER);
+                break;
+        }
     }
 
     private void number() {
